@@ -41,10 +41,10 @@ INSTALLED_APPS = [
     # Third-party applications
     'rest_framework',
     'rest_framework.authtoken',
-    'django_filters'
+    'django_filters',
     
     # local application
-    'blog',
+    'helloworld',
 
 ]
 
@@ -136,33 +136,31 @@ MAILERS = {
 }
 
 
+# REST Framework Configuration
+
 REST_FRAMEWORK = {
 
-    # Authentication
     'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
     ],
 
-    # Default permission
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
     ],
 
-    # Filtering, searching and ordering
     'DEFAULT_FILTER_BACKENDS': [
         'django_filters.rest_framework.DjangoFilterBackend',
         'rest_framework.filters.SearchFilter',
         'rest_framework.filters.OrderingFilter',
     ],
 
-    # Pagination
     'DEFAULT_PAGINATION_CLASS':
         'rest_framework.pagination.PageNumberPagination',
 
     'PAGE_SIZE': 5,
 
-    # JSON responses only
     'DEFAULT_RENDERER_CLASSES': [
         'rest_framework.renderers.JSONRenderer',
+        'rest_framework.renderers.BrowsableAPIRenderer',
     ],
 }

@@ -9,7 +9,7 @@ class BlogPostSerializer(serializers.ModelSerializer):
         fields = [
             'id',
             'user',
-            'title'
+            'title',
             'content',
             'created_at',
             'updated_at'
